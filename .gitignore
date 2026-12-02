@@ -3,3 +3,5 @@ node_modules/
 tests/fixture.json
 .hallmark/preflight.json
 tests/real.json
+.impeccable/review/
+.impeccable/questions/

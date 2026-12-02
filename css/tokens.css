@@ -1,29 +1,45 @@
+@font-face { font-family: "Hind"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/hind-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hind"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/hind-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   color-scheme: light;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97% 0.012 95); --color-paper-2: oklch(94.5% 0.018 95); --color-paper-3: oklch(91% 0.022 95);
-  --color-ink: oklch(20% 0.014 255); --color-ink-2: oklch(29% 0.014 255); --color-muted: oklch(47% 0.014 255);
-  --color-rule: oklch(87% 0.016 95);
-  --color-accent: oklch(79% 0.155 62); --color-accent-deep: oklch(63% 0.16 50); --color-accent-ink: oklch(20% 0.014 255);
-  --color-accent-2: oklch(50% 0.17 250); --color-accent-3: oklch(57% 0.21 12);
-  --color-line-o: oklch(76% 0.16 60); --color-line-r: oklch(57% 0.21 12); --color-tra: oklch(50% 0.15 255); --color-bus: oklch(62% 0.13 155); --color-walk: oklch(70% 0.02 255);
-  --color-paper-ink: oklch(97% 0.012 95);
-  --color-mint: oklch(82% 0.15 152); --color-mint-deep: oklch(48% 0.12 155); --color-focus: oklch(50% 0.17 250);
-  --color-card: oklch(98.8% 0.007 95); --color-edge: oklch(83% 0.04 88); --color-fringe: oklch(99.2% 0.006 95);
-  --color-kraft: oklch(63% 0.085 62); --color-sand: oklch(77% 0.1 76); --color-sugar: oklch(89% 0.035 236);
-  --color-hill-1: oklch(94.5% 0.03 118); --color-hill-2: oklch(91.5% 0.045 135); --color-leaf: oklch(64% 0.15 150);
-  --font-display: "Chillax", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", ui-rounded, sans-serif; --font-body: var(--font-display);
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 24px; --radius-stock: 16px; --radius-input: 14px; --radius-pill: 999px; --rule-hair: 1px;
-  --shadow-card: 0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22);
-  --shadow-paper: drop-shadow(0 0 0.6px oklch(20% 0.014 255 / 0.32)) drop-shadow(1.5px 2.5px 1.5px oklch(20% 0.014 255 / 0.1)) drop-shadow(6px 14px 16px oklch(20% 0.014 255 / 0.13));
-  --tracking-display: -0.03em; --display-weight: 600;
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* platform and boards */
+  --c-ground: oklch(95.8% 0.005 255);
+  --c-board: oklch(99.4% 0.002 255);
+  --c-board-2: oklch(97.4% 0.004 255);
+  --c-ink: oklch(22% 0.03 262);
+  --c-ink-2: oklch(38% 0.025 262);
+  --c-muted: oklch(50% 0.02 262);
+  --c-rule: oklch(89% 0.008 262);
+  --c-rule-strong: oklch(80% 0.012 262);
+
+  /* TRA navy shell */
+  --c-navy: oklch(31% 0.105 262);
+  --c-navy-2: oklch(38% 0.11 262);
+  --c-navy-ink: oklch(97% 0.01 262);
+  --c-navy-muted: oklch(80% 0.04 262);
+
+  /* service colours: TRA train types, KRTC lines, bus */
+  --c-tze: oklch(55% 0.2 27);      /* 自強 */
+  --c-chu: oklch(68% 0.16 58);     /* 莒光 */
+  --c-local: oklch(50% 0.14 250);  /* 區間 */
+  --c-localx: oklch(42% 0.12 268); /* 區間快 */
+  --c-krtc-o: oklch(73% 0.16 62);
+  --c-krtc-r: oklch(55% 0.21 12);
+  --c-bus: oklch(54% 0.12 158);
+  --c-walk: oklch(84% 0.01 262);
+  --c-wait: oklch(93% 0.006 262);
+
+  --c-alert: oklch(55% 0.2 27);
+  --c-alert-bg: oklch(95% 0.03 27);
+  --c-focus: oklch(55% 0.16 250);
+
+  --font-num: "Hind", "SF Pro Text", -apple-system, system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+  --t-xs: 0.75rem; --t-sm: 0.8125rem; --t-md: 0.9375rem; --t-lg: 1.0625rem; --t-xl: 1.25rem; --t-door: 4.25rem;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px;
+  --r: 6px; --r-sm: 4px;
+  --dur: 160ms; --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

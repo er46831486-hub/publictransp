@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T09:00:00Z",
+  "title": "Design System: 通勤票",
+  "extensions": {
+    "colorMeta": {
+      "navy": { "role": "primary", "displayName": "TRA Navy", "canonical": "oklch(31% 0.105 262)", "tonalRamp": ["oklch(18% 0.06 262)", "oklch(25% 0.09 262)", "oklch(31% 0.105 262)", "oklch(38% 0.11 262)", "oklch(50% 0.1 262)", "oklch(65% 0.07 262)", "oklch(80% 0.04 262)", "oklch(94% 0.015 262)"] },
+      "ground": { "role": "neutral", "displayName": "Platform Grey", "canonical": "oklch(95.8% 0.005 255)" },
+      "board": { "role": "neutral", "displayName": "Board White", "canonical": "oklch(99.4% 0.002 255)" },
+      "tze": { "role": "service", "displayName": "自強 Red" },
+      "local": { "role": "service", "displayName": "區間 Blue" },
+      "krtc-o": { "role": "service", "displayName": "KRTC Orange Line" },
+      "krtc-r": { "role": "service", "displayName": "KRTC Red Line" },
+      "bus": { "role": "service", "displayName": "Bus Green" }
+    },
+    "typographyMeta": {
+      "door": { "displayName": "Door time", "purpose": "The board's door time, once per screen." },
+      "time": { "displayName": "Time", "purpose": "Times in lists and tables." }
+    },
+    "shadows": [{ "name": "dialog", "value": "0 12px 32px -12px color-mix(in oklab, var(--c-navy) 40%, transparent)", "purpose": "Settings dialog only." }],
+    "motion": [{ "name": "state", "value": "160ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Hover and selection colour changes; nothing else moves." }],
+    "breakpoints": [{ "name": "column", "value": "30rem" }]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Save in settings; the only filled button.", "html": "<button class=\"ds-btn-primary\">儲存</button>", "css": ".ds-btn-primary{min-height:44px;padding:0 20px;border:1px solid var(--c-navy);border-radius:6px;background:var(--c-navy);color:var(--c-navy-ink);font-weight:600;transition:background-color 160ms}.ds-btn-primary:hover{background:var(--c-navy-2)}.ds-btn-primary:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}" },
+    { "name": "Service Chip", "kind": "chip", "refersTo": "service-chip", "description": "Marks a ride by its service colour.", "html": "<span class=\"ds-chip\">自強</span>", "css": ".ds-chip{display:inline-flex;align-items:center;justify-content:center;min-width:3.25rem;height:24px;padding:0 8px;border-radius:4px;background:var(--c-tze);color:var(--c-board);font-size:.75rem;font-weight:600}" },
+    { "name": "Line Band", "kind": "custom", "description": "The journey in proportion, JR arrow notches at both ends.", "html": "<div class=\"ds-band\"><span style=\"flex:5;background:var(--c-walk)\"></span><span style=\"flex:7;background:var(--c-krtc-o)\"></span><span style=\"flex:3;background:var(--c-wait)\"></span><span style=\"flex:2;background:var(--c-krtc-r)\"></span><span style=\"flex:16;background:var(--c-tze)\"></span><span style=\"flex:7;background:var(--c-bus)\"></span></div>", "css": ".ds-band{display:flex;gap:2px;height:14px;width:320px}.ds-band span:first-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,7px 50%)}.ds-band span:last-child{clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%)}" }
+  ],
+  "narrative": {
+    "northStar": "The station-name board",
+    "overview": "A JR station-name board in TRA colours: the door time is the station name, the journey is the line band beneath it, and everything else is a timetable.",
+    "rules": [{ "name": "One colour, one service", "body": "Service colours mark rides only.", "section": "colors" }],
+    "dos": ["Set every time in Hind with tabular figures."],
+    "donts": ["No shadows or texture on panels."]
+  }
+}
