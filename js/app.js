@@ -147,7 +147,7 @@ function legs(p) {
     const s = service(leg);
     if (l.none) { rows.push(`<li class="ride ride--none"><div><p class="ride__name">${esc(s.label)}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}，今天已無班次</p></div></li>`); continue; }
     const name = l.kind === 'tra' ? `${esc(s.label)} ${esc(l.title.split(' ')[1] || '')}` : l.kind === 'bus' ? `客運 ${esc(leg.route)}` : `捷運${esc(s.label)}`;
-    const note = l.kind === 'mrt' && !l.exact ? `，班距約 ${l.wait} 分` : l.arrEstimated ? `，到站依設定車程預估` : '';
+    const note = l.kind === 'mrt' && !l.exact ? `，班距約 ${l.wait} 分` : '';
     rows.push(`<li class="ride" style="${look(s)}"><div><p class="ride__name">${name}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}${note}</p></div>
       <p class="ride__times">${n(fmt(l.dep))}到 ${fmt(l.arr)}</p></li>`);
   }
@@ -213,7 +213,7 @@ panel.addEventListener('click', (e) => { if (e.target.closest('#reset-time')) { 
 
 // side drawer: settings and data notes
 const drawer = $('#menu'), form = $('#settings-form');
-const KEYS = ['walkHomeMrt', 'xferMrt', 'xferTra', 'xferBus', 'walkHomeBus', 'busRide'];
+const KEYS = ['walkHomeMrt', 'xferMrt', 'xferTra', 'xferBus', 'walkHomeBus'];
 for (const sel of form.querySelectorAll('select[data-range]')) {
   const [lo, hi] = sel.dataset.range.split(',').map(Number);
   for (let v = lo; v <= hi; v++) sel.add(new Option(`${v} 分鐘`, v));

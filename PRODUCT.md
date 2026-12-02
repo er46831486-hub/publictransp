@@ -35,6 +35,7 @@ Not a general journey planner. It knows only this route, so it can plan backward
 - Static site: plain HTML, CSS, ES modules; no build step.
 - Data: TRA daily OD timetables (all train types, 8 days ahead), KRTC station timetables plus frequency fallback, intercity bus schedules with per-stop times.
 - Per-rider settings stored on the phone: walking and transfer minutes (estimates the rider tunes), which bus routes, all trains or local only.
+- The bus ride between 屏東轉運站 and 復興新村 is fixed at 13 minutes in both directions, by the rider's choice, whatever the timetable lists.
 - Undecided: real-time delay data (TDX live boards) is planned later, not built.
 
 ## Evidence on Hand

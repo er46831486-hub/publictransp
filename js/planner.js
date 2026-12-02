@@ -1,5 +1,5 @@
 // Journey planner. Pure functions over data/timetable.json; no DOM.
-import { ROUTE } from './route.js';
+import { ROUTE, BUS_RIDE_MIN } from './route.js';
 
 export const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 export const fmt = (min) => {
@@ -83,8 +83,7 @@ function busTrips(data, dir, weekday, settings) {
     .filter((b) => settings.routes.includes(b.route) && (!b.days?.length || b.days.includes(weekday)))
     .map((b) => {
       const dep = toMin(b.dep);
-      const arr = b.arr ? toMin(b.arr) : dep + settings.busRide;
-      return { ...b, depMin: dep, arrMin: arr, arrEstimated: !b.arr };
+      return { ...b, depMin: dep, arrMin: dep + BUS_RIDE_MIN };
     })
     .sort((a, b) => a.depMin - b.depMin);
 }
@@ -116,7 +115,7 @@ function planOut(data, now, s) {
         { kind: 'tra', title: `${tr.type} ${tr.no}`, from: ROUTE.tra.a, to: ROUTE.tra.b, dep: tr.depMin, arr: tr.arrMin, exact: true },
         { kind: 'xfer', title: '走到屏東轉運站', mins: s.xferBus, wait: bus ? bus.depMin - tr.arrMin - s.xferBus : null },
         bus
-          ? { kind: 'bus', title: `屏東客運 ${bus.route}`, from: ROUTE.bus.hubName, to: ROUTE.bus.homeName, dep: bus.depMin, arr: bus.arrMin, exact: !bus.arrEstimated, arrEstimated: bus.arrEstimated }
+          ? { kind: 'bus', title: `屏東客運 ${bus.route}`, from: ROUTE.bus.hubName, to: ROUTE.bus.homeName, dep: bus.depMin, arr: bus.arrMin, exact: true }
           : { kind: 'bus', title: '屏東客運', from: ROUTE.bus.hubName, to: ROUTE.bus.homeName, none: true },
       ],
     });
@@ -142,7 +141,7 @@ function planBack(data, now, s) {
       arrive: o ? o.arr : null,
       legs: [
         { kind: 'walk', title: '走到復興新村站牌', dep: leave, arr: bus.depMin, mins: s.walkHomeBus },
-        { kind: 'bus', title: `屏東客運 ${bus.route}`, from: ROUTE.bus.homeName, to: ROUTE.bus.hubName, dep: bus.depMin, arr: bus.arrMin, exact: !bus.arrEstimated, arrEstimated: bus.arrEstimated },
+        { kind: 'bus', title: `屏東客運 ${bus.route}`, from: ROUTE.bus.homeName, to: ROUTE.bus.hubName, dep: bus.depMin, arr: bus.arrMin, exact: true },
         { kind: 'xfer', title: '走到屏東車站', mins: s.xferBus, wait: tr.depMin - bus.arrMin - s.xferBus },
         { kind: 'tra', title: `${tr.type} ${tr.no}`, from: ROUTE.tra.b, to: ROUTE.tra.a, dep: tr.depMin, arr: tr.arrMin, exact: true },
         { kind: 'xfer', title: '轉乘捷運紅線', mins: s.xferTra, wait: r ? r.dep - tr.arrMin - s.xferTra : null },

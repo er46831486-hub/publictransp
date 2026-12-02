@@ -29,13 +29,15 @@ for (const leg of ROUTE.mrt) {
 }
 
 // Minutes the planner adds between legs. Estimates the rider tunes in settings.
+// Pingtung bus ride between 屏東轉運站 and 復興新村, fixed by the rider.
+export const BUS_RIDE_MIN = 13;
+
 export const DEFAULTS = {
   walkHomeMrt: 5,   // 住處 → 哈瑪星站月台
   xferMrt: 4,       // 美麗島 橘線 ↔ 紅線
   xferTra: 6,       // 捷運高雄車站 ↔ 台鐵月台
   xferBus: 5,       // 屏東車站 ↔ 屏東轉運站
   walkHomeBus: 5,   // 復興新村站牌 ↔ 住處
-  busRide: 30,      // 轉運站 ↔ 復興新村 車程（時刻表只給發車時間時使用）
   routes: ['8202', '8203', '8208'],
   trainTypes: 'all',
 };

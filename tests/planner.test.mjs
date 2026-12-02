@@ -14,4 +14,10 @@ for (const [dir, t] of [['out', '07:00'], ['back', '17:30'], ['out', '23:55']]) 
   }
   console.log(dir, t, r.day, 'leave', fmt(p.leave), 'arrive', p.arrive == null ? '-' : fmt(p.arrive), p.legs.filter((l) => l.dep != null).map((l) => `${l.title} ${fmt(l.dep)}-${fmt(l.arr)}`).join(' | '));
 }
+// bus legs always take exactly 13 minutes
+for (const dir of ['out', 'back']) {
+  const r = plan(data, dir, at('09:00'), DEFAULTS);
+  const bus = r.plans[0].legs.find((l) => l.kind === 'bus' && !l.none);
+  assert.equal(bus.arr - bus.dep, 13, `${dir}: bus ride is 13 min`);
+}
 console.log('ok');
