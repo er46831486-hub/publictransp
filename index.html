@@ -5,36 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>通勤票</title>
   <meta name="description" content="哈瑪星到復興新村的通勤時刻：何時出門、每段轉乘、幾點到。">
-  <meta name="theme-color" content="#0f2a5c">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="通勤票">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
-  <link rel="preload" href="assets/fonts/hind-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header class="bar">
-    <div class="bar__row">
-      <p class="bar__name">通勤票</p>
-      <p class="bar__clock" id="clock"></p>
-      <button class="icon-btn" type="button" id="open-settings" aria-haspopup="dialog" aria-label="設定">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-      </button>
-    </div>
-    <div class="seg" role="tablist" aria-label="方向">
-      <button role="tab" id="tab-out" aria-selected="true" aria-controls="panel" data-dir="out">去程<span>往復興新村</span></button>
-      <button role="tab" id="tab-back" aria-selected="false" aria-controls="panel" data-dir="back" tabindex="-1">返程<span>往哈瑪星</span></button>
+  <header class="top">
+    <div class="wrap">
+      <div class="top__row">
+        <p class="top__name">通勤票</p>
+        <p class="top__clock" id="clock"></p>
+        <button class="round" type="button" id="open-settings" aria-haspopup="dialog" aria-label="設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="方向">
+        <button role="tab" id="tab-out" aria-selected="true" aria-controls="panel" data-dir="out">去程<span>往復興新村</span></button>
+        <button role="tab" id="tab-back" aria-selected="false" aria-controls="panel" data-dir="back" tabindex="-1">返程<span>往哈瑪星</span></button>
+      </div>
     </div>
   </header>
 
-  <div class="page">
+  <div class="wrap">
     <main id="panel" role="tabpanel" aria-labelledby="tab-out" aria-live="polite">
-      <section class="panel state">
+      <section class="state">
         <h1>讀取時刻表</h1>
         <p>開啟 JavaScript 才能計算下一班車。</p>
       </section>
@@ -45,7 +47,7 @@
   <dialog class="sheet" id="settings" aria-labelledby="settings-head">
     <div class="sheet__head">
       <h2 id="settings-head">設定</h2>
-      <button class="icon-btn" type="button" id="close-settings" aria-label="關閉">
+      <button class="round" type="button" id="close-settings" aria-label="關閉">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>

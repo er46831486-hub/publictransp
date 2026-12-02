@@ -32,7 +32,7 @@
 | `js/route.js` | 路線、站點代碼、預設轉乘分鐘 |
 | `scripts/sync.mjs` | 從 TDX 抓台鐵、高雄捷運、屏東客運時刻表，輸出 `data/timetable.json` |
 | `sw.js`, `manifest.webmanifest`, `icons/` | 加入主畫面與離線；icon 設計過程見 `docs/icon/` |
-| `PRODUCT.md`, `DESIGN.md` | 產品定位與設計系統（JR 駅名標 × 台鐵標準色） |
+| `PRODUCT.md`, `DESIGN.md` | 產品定位與設計系統（Figma 設計語言：黑白框架、粉彩色塊、膠囊按鈕） |
 | `tests/` | 用**假資料**測試計算邏輯：`node tests/make-fixture.mjs && node tests/planner.test.mjs` |
 
 本機預覽假資料：`python3 -m http.server` 後開 `http://localhost:8000/?data=tests/fixture.json`（需先產生 fixture）。

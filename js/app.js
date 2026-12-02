@@ -31,20 +31,14 @@ async function load() {
   render();
 }
 
-// ---------- service colours: TRA train types, KRTC lines, the bus
+// ---------- one colour block per service
 function service(l) {
-  if (l.kind === 'mrt') return { label: l.line === 'O' ? '橘線' : '紅線', c: l.line === 'O' ? '--c-krtc-o' : '--c-krtc-r', light: l.line === 'O' };
-  if (l.kind === 'bus') return { label: l.route || '客運', c: '--c-bus' };
-  if (l.kind === 'tra') {
-    const t = l.type || '';
-    if (/區間快/.test(t)) return { label: '區間快', c: '--c-localx' };
-    if (/區間/.test(t)) return { label: '區間', c: '--c-local' };
-    if (/莒光/.test(t)) return { label: '莒光', c: '--c-chu', light: true };
-    return { label: t.replace(/號$/, '') || '自強', c: '--c-tze' };
-  }
-  return { label: '步行', c: '--c-walk', light: true };
+  if (l.kind === 'mrt') return l.line === 'O' ? { label: '橘線', c: '--c-coral' } : { label: '紅線', c: '--c-pink' };
+  if (l.kind === 'bus') return { label: l.route || '客運', c: '--c-mint' };
+  if (l.kind === 'tra') return { label: (l.type || '台鐵').replace(/號$/, ''), c: '--c-lilac' };
+  return { label: '步行', c: '--c-cream' };
 }
-const chip = (l) => { const s = service(l); return `<span class="chip${s.light ? ' chip--light' : ''}" style="--c: var(${s.c})">${esc(s.label)}</span>`; };
+const pill = (l) => { const s = service(l); return `<span class="pill" style="--c: var(${s.c})">${esc(s.label)}</span>`; };
 
 // ---------- render
 const panel = $('#panel');
@@ -52,13 +46,13 @@ const panel = $('#panel');
 function render() {
   const now = taipeiNow();
   $('#clock').innerHTML = `週${WEEK[now.weekday]} ${n(fmt(now.min))}`;
-  for (const b of document.querySelectorAll('.seg button')) {
+  for (const b of document.querySelectorAll('.tabs button')) {
     const on = b.dataset.dir === state.dir;
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
     if (on) panel.setAttribute('aria-labelledby', b.id);
   }
   renderFoot();
-  if (state.status === 'loading') return (panel.innerHTML = `<section class="panel skel" aria-busy="true"><i></i><i></i><i></i><span class="visually-hidden">讀取時刻表</span></section>`);
+  if (state.status === 'loading') return (panel.innerHTML = `<section class="skel" aria-busy="true"><i></i><i></i><i></i><span class="visually-hidden">讀取時刻表</span></section>`);
   if (state.status === 'empty') return (panel.innerHTML = emptyState());
   if (state.status === 'error') return (panel.innerHTML = msg('讀不到時刻表', `<p>網路斷了，而且手機裡還沒有存過時刻表。連上網路後再開一次。</p><p>錯誤：${esc(state.error)}</p>`));
 
@@ -71,7 +65,7 @@ function render() {
   panel.innerHTML = staleNote() + board(chosen, res, now) + departures(res, chosen) + legs(chosen);
 }
 
-const msg = (head, body) => `<section class="panel state"><h1>${head}</h1>${body}</section>`;
+const msg = (head, body) => `<section class="state"><h1>${head}</h1>${body}</section>`;
 
 function emptyState() {
   return msg('還沒有時刻表', `
@@ -90,67 +84,67 @@ function staleNote() {
 
 const anchorLeg = (p) => (state.dir === 'out' ? p.legs.find((l) => l.kind === 'tra') : p.legs.find((l) => l.kind === 'bus'));
 
-// The station-name board: the door time is the station, the journey is the line band beneath it.
+// The hero colour block: door time in light display type, the journey as pills beneath.
 function board(p, res, now) {
   const a = anchorLeg(p);
   const from = state.dir === 'out' ? '哈瑪星' : ROUTE.bus.homeName;
   const to = state.dir === 'out' ? ROUTE.bus.homeName : '哈瑪星';
   const left = p.leave - now.min;
   let due;
-  if (res.day === 'tomorrow') due = `<p class="due">今天已無班次，明天最早</p>`;
-  else if (left < 1) due = `<p class="due is-now">現在出門</p>`;
-  else if (left < 100) due = `<p class="due${left < 3 ? ' is-now' : ''}">還有 ${n(Math.floor(left))} 分出門</p>`;
-  else due = `<p class="due">還有 ${n(`${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`)} 出門</p>`;
+  if (res.day === 'tomorrow') due = `<p class="hero__due">今天已無班次，明天最早</p>`;
+  else if (left < 1) due = `<p class="hero__due is-now">現在出門</p>`;
+  else if (left < 100) due = `<p class="hero__due${left < 3 ? ' is-now' : ''}">還有 ${n(Math.floor(left))} 分鐘出門</p>`;
+  else due = `<p class="hero__due">還有 ${n(`${Math.floor(left / 60)} 小時 ${Math.floor(left % 60)}`)} 分出門</p>`;
   const where = state.dir === 'out' ? `高雄 ${fmt(a.dep)} 開` : `${ROUTE.bus.homeName} ${fmt(a.dep)} 開`;
-  return `<section class="panel board" aria-label="出門時間">
-    <div class="board__top">${due}</div>
-    <div class="board__door">${n(fmt(p.leave))}<p>出門，搭 <b>${esc(a.title.replace('屏東客運 ', '客運 '))}</b>，${where}</p></div>
-    ${band(p, from, to)}
-    <div class="board__rule" aria-hidden="true"></div>
+  return `<section class="hero" aria-label="出門時間">
+    ${due}
+    <h1 class="hero__door num">${fmt(p.leave)}</h1>
+    <p class="hero__line">搭 <b>${esc(a.title.replace('屏東客運 ', '客運 '))}</b>，${where}</p>
+    ${trip(p, from, to)}
   </section>`;
 }
 
-function band(p, from, to) {
+function trip(p, from, to) {
   const segs = []; let t = p.leave;
   for (const l of p.legs) {
     if (l.dep == null || l.none) continue;
-    if (l.kind === 'walk') { segs.push({ w: l.arr - l.dep, c: '--c-walk', title: l.title }); t = l.arr; continue; }
-    if (l.dep - t > 0.5) segs.push({ w: l.dep - t, wait: true, title: '轉乘與候車' });
-    const s = service(l); segs.push({ w: l.arr - l.dep, c: s.c, title: `${s.label} ${fmt(l.dep)} 到 ${fmt(l.arr)}` });
+    if (l.kind === 'walk') { segs.push({ w: l.arr - l.dep, gap: true }); t = l.arr; continue; }
+    if (l.dep - t > 0.5) segs.push({ w: l.dep - t, gap: true });
+    const s = service(l); segs.push({ w: l.arr - l.dep, c: s.c, label: s.label });
     t = l.arr;
   }
-  if (p.arrive != null && p.arrive - t > 0.5) segs.push({ w: p.arrive - t, c: '--c-walk', title: '步行' });
+  if (p.arrive != null && p.arrive - t > 0.5) segs.push({ w: p.arrive - t, gap: true });
   const total = p.arrive == null ? null : Math.round(p.arrive - p.leave);
-  const bar = segs.map((s) => `<span class="band__seg${s.wait ? ' band__seg--wait' : ''}" style="--w: ${s.w.toFixed(1)}${s.c ? `; --c: var(${s.c})` : ''}" title="${esc(s.title)}"></span>`).join('');
-  return `<div class="band">
-    <div class="band__bar" role="img" aria-label="全程${total == null ? '' : ` ${total} 分`}，灰色為轉乘與候車">${bar}</div>
-    <div class="band__ends"><span>${esc(from)}<br>${n(fmt(p.leave))}</span><span>${esc(to)}<br>${p.arrive == null ? '查無接駁' : n(fmt(p.arrive))}</span></div>
+  const bar = segs.map((s) => `<span class="trip__seg${s.gap ? ' trip__seg--gap' : ''}" style="--w: ${s.w.toFixed(1)}${s.c ? `; --c: var(${s.c})` : ''}">${s.label && s.w >= 12 ? esc(s.label) : ''}</span>`).join('');
+  return `<div class="trip">
+    <div class="trip__bar" role="img" aria-label="全程${total == null ? '' : ` ${total} 分`}，淡色段為步行、轉乘與候車">${bar}</div>
+    <div class="trip__ends"><span>${esc(from)}${n(fmt(p.leave))}</span><span>${esc(to)}${p.arrive == null ? '<span class="num">查無接駁</span>' : n(fmt(p.arrive))}</span></div>
   </div>`;
 }
 
-// The legs, in a timetable's column rhythm; transfers sit between them as thin rows.
+// The legs: each ride a colour block, transfers between as plain lines.
 function legs(p) {
   const rows = [];
   for (const l of p.legs) {
-    if (l.kind === 'walk') { rows.push(gap(`步行 ${l.mins} 分`, l.title.replace('走到', '到'))); continue; }
+    if (l.kind === 'walk') { rows.push(step(`${l.title}`, `<b>${l.mins}</b> 分`)); continue; }
     if (l.kind === 'xfer') {
       const w = l.wait == null ? null : Math.max(0, Math.round(l.wait));
-      rows.push(gap(`轉乘 ${l.mins} 分`, w ? `<span class="${w >= 15 ? 'long' : ''}">再等 <b>${w}</b> 分</span>` : '銜接剛好'));
+      rows.push(step(`${l.title} ${l.mins} 分`, w ? `<span class="${w >= 15 ? 'long' : ''}">再等 <b>${w}</b> 分</span>` : '銜接剛好'));
       continue;
     }
-    if (l.none) { rows.push(`<li class="leg leg--none">${chip(l)}<span class="leg__route">${esc(l.from)} 到 ${esc(l.to)}<small>今天已無班次</small></span><span></span></li>`); continue; }
     const leg = { ...l, route: l.kind === 'bus' ? l.title.replace('屏東客運 ', '') : undefined, type: l.kind === 'tra' ? l.title.split(' ')[0] : undefined };
-    const note = l.kind === 'tra' ? `車次 ${esc(l.title.split(' ')[1] || '')}`
-      : l.kind === 'mrt' && !l.exact ? `班距約 ${l.wait} 分，已含候車`
-      : l.arrEstimated ? `到站依設定車程 ${settings.busRide} 分預估` : '';
-    rows.push(`<li class="leg">${chip(leg)}<span class="leg__route">${esc(l.from)} 到 ${esc(l.to)}${note ? `<small>${note}</small>` : ''}</span>
-      <span class="leg__times">${n(fmt(l.dep))}<br>到 ${fmt(l.arr)}</span></li>`);
+    const s = service(leg);
+    if (l.none) { rows.push(`<li class="ride ride--none"><div><p class="ride__name">${esc(s.label)}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}，今天已無班次</p></div></li>`); continue; }
+    const name = l.kind === 'tra' ? `${esc(s.label)} ${esc(l.title.split(' ')[1] || '')}` : l.kind === 'bus' ? `客運 ${esc(leg.route)}` : `捷運${esc(s.label)}`;
+    const note = l.kind === 'mrt' && !l.exact ? `，班距約 ${l.wait} 分` : l.arrEstimated ? `，到站依設定車程預估` : '';
+    rows.push(`<li class="ride" style="--c: var(${s.c})"><div><p class="ride__name">${name}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}${note}</p></div>
+      <p class="ride__times">${n(fmt(l.dep))}到 ${fmt(l.arr)}</p></li>`);
   }
-  return `<section class="panel" aria-labelledby="legs-h"><div class="panel__head"><h2 id="legs-h">乘車順序</h2><p>開車時間</p></div><ol class="legs">${rows.join('')}</ol></section>`;
+  return `<section class="section" aria-labelledby="legs-h"><h2 id="legs-h">乘車順序</h2><ol class="legs">${rows.join('')}</ol></section>`;
 }
-const gap = (left, right) => `<li class="leg leg--gap"><span>${left}</span><span>${right}</span></li>`;
+const step = (left, right) => `<li class="step"><span>${left}</span><span>${right}</span></li>`;
 
-// The departure board: later door times, tap to switch.
+// Later departures: a hairline list, the chosen one on a lime block.
 function departures(res, chosen) {
   const all = res.plans;
   const shown = state.showAll ? all : all.slice(0, 4);
@@ -159,15 +153,13 @@ function departures(res, chosen) {
     const leg = a.kind === 'tra' ? { kind: 'tra', type: a.title.split(' ')[0] } : { kind: 'bus', route: a.title.replace('屏東客運 ', '') };
     return `<li><button class="dep" type="button" data-anchor="${esc(p.anchor)}" aria-pressed="${p === chosen}">
       <span class="dep__door num">${fmt(p.leave)}</span>
-      <span class="dep__what">${chip(leg)}${n(fmt(a.dep))} 開</span>
-      <span class="dep__arr num">${p.arrive == null ? '查無' : fmt(p.arrive)}</span>
+      <span class="dep__what">${pill(leg)}<span class="num">${fmt(a.dep)}</span> 開</span>
+      <span class="dep__arr">${p.arrive == null ? '<span class="num">查無</span>' : n(fmt(p.arrive))}抵達</span>
     </button></li>`;
   }).join('');
   const more = all.length > 4 ? `<button class="more" type="button" data-more>${state.showAll ? '只看接下來 4 班' : `顯示全部 ${all.length} 班`}</button>` : '';
   const head = res.day === 'tomorrow' ? '明天的出門時間' : '出門時間';
-  return `<section class="panel" aria-labelledby="deps-h"><div class="panel__head"><h2 id="deps-h">${head}</h2><p>點選切換</p></div>
-    <div class="dep dep--head" aria-hidden="true"><span>出門</span><span>${state.dir === 'out' ? '台鐵' : '客運'}</span><span>抵達</span></div>
-    <ol class="deps">${rows}</ol>${more}</section>`;
+  return `<section class="section" aria-labelledby="deps-h"><h2 id="deps-h">${head}</h2><ol class="deps">${rows}</ol>${more}</section>`;
 }
 
 function renderFoot() {
@@ -177,7 +169,7 @@ function renderFoot() {
 }
 
 // ---------- interaction
-const seg = $('.seg');
+const seg = $('.tabs');
 function setDir(dir) { state.dir = dir; state.chosen = null; state.showAll = false; render(); }
 seg.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-dir]'); if (!b) return;
@@ -186,7 +178,7 @@ seg.addEventListener('click', (e) => {
 seg.addEventListener('keydown', (e) => {
   if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   setDir(state.dir === 'out' ? 'back' : 'out');
-  $(`.seg button[data-dir="${state.dir}"]`).focus();
+  $(`.tabs button[data-dir="${state.dir}"]`).focus();
 });
 panel.addEventListener('click', (e) => {
   if (e.target.closest('[data-more]')) { state.showAll = !state.showAll; render(); $('[data-more]')?.focus(); return; }

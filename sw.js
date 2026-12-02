@@ -1,6 +1,6 @@
 // Offline shell + last good timetable. Bump VERSION when shipping new code.
-const VERSION = 'commute-v3';
-const SHELL = ['./', 'index.html', 'css/app.css', 'css/tokens.css', 'assets/fonts/hind-500-latin.woff2', 'assets/fonts/hind-600-latin.woff2', 'js/app.js', 'js/planner.js', 'js/route.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'commute-v4';
+const SHELL = ['./', 'index.html', 'css/app.css', 'css/tokens.css', 'assets/fonts/inter-latin.woff2', 'js/app.js', 'js/planner.js', 'js/route.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
