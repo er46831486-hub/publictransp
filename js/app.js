@@ -245,7 +245,13 @@ document.addEventListener('touchend', (e) => { const t = Date.now(); if (t - las
 setInterval(() => { if (!drawer.open && !['pick-dep', 'pick-time'].includes(document.activeElement?.id)) render(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // a new version took over: reload once so the new icon, styles and code show at once
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then((reg) => reg.update()).catch(() => {});
+}
 
 render();
 load();
