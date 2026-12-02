@@ -16,6 +16,9 @@ colors:
   coral: "#f3c9b6"
   pink: "#efd4d4"
   lilac: "#c5b0f4"
+  tra-local: "#bfe0f7"
+  tra-fast: "#f7a541"
+  tra-express: "#d42a2f"
   mint: "#c8e6cd"
   cream: "#f4ecd6"
   magenta: "#ff3d8b"
@@ -117,11 +120,11 @@ Adapted from a third-party analysis of Figma's marketing design language (not an
 ### Colour blocks
 - **Navy**: the hero block holding the door time and the trip.
 - **Lime**: the chosen departure.
-- **Coral** KRTC Orange Line, **Pink** KRTC Red Line, **Lilac** TRA (every train type), **Mint** Pingtung bus, **Cream** empty and message states.
+- **Coral** KRTC Orange Line, **Pink** KRTC Red Line, TRA by train type: **light blue** 區間, **orange** 區間快, **red** 自強 (white text), lilac for any other type, **Mint** Pingtung bus, **Cream** empty and message states.
 - **Magenta**: single-shot urgency, under three minutes to the door or a wait of 15 minutes or more.
 
 ### Named Rules
-- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills, the ride blocks, and the icon.
+- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon is three pills, orange, red and green, stepping down on navy.
 
 ## Typography
 

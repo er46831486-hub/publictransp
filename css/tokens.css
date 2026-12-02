@@ -21,7 +21,10 @@
   --c-lime: #dceeb1;    /* the chosen departure */
   --c-coral: #f3c9b6;   /* KRTC Orange Line */
   --c-pink: #efd4d4;    /* KRTC Red Line */
-  --c-lilac: #c5b0f4;   /* TRA */
+  --c-lilac: #c5b0f4;   /* TRA, other train types */
+  --c-tra-local: #bfe0f7;   /* 區間 light blue */
+  --c-tra-fast: #f7a541;    /* 區間快 orange */
+  --c-tra-express: #d42a2f; /* 自強 red */
   --c-mint: #c8e6cd;    /* Pingtung bus */
   --c-cream: #f4ecd6;   /* walking */
 

@@ -41,3 +41,9 @@ P2 太普通、任何人都做得出來；P3 兩個字在主畫面上太小。�
 以 C 為準，重新置中構圖。淺色、深色桌布都檢查過；Android maskable 版本主體縮到 80% 留出安全區。
 
 輸出：`icons/apple-touch-icon.png`（180）、`icons/icon-192.png`、`icons/icon-512.png`、`icons/icon-maskable-512.png`。
+
+## 追加修正：簡化為三條
+
+使用者回饋元素過多。拿掉白色出門圓點與第四顆膠囊，只留三條：橘色、紅色、綠色，在深藍底上往右下錯開。
+
+![三條版](4-three-pills.png)

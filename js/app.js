@@ -35,10 +35,17 @@ async function load() {
 function service(l) {
   if (l.kind === 'mrt') return l.line === 'O' ? { label: '橘線', c: '--c-coral' } : { label: '紅線', c: '--c-pink' };
   if (l.kind === 'bus') return { label: l.route || '客運', c: '--c-mint' };
-  if (l.kind === 'tra') return { label: (l.type || '台鐵').replace(/號$/, ''), c: '--c-lilac' };
+  if (l.kind === 'tra') {
+    const label = (l.type || '台鐵').replace(/號$/, '');
+    if (/區間快/.test(label)) return { label, c: '--c-tra-fast' };
+    if (/區間/.test(label)) return { label, c: '--c-tra-local' };
+    if (/自強|普悠瑪|太魯閣/.test(label)) return { label, c: '--c-tra-express', ink: '--c-canvas' };
+    return { label, c: '--c-lilac' };
+  }
   return { label: '步行', c: '--c-cream' };
 }
-const pill = (l) => { const s = service(l); return `<span class="pill" style="--c: var(${s.c})">${esc(s.label)}</span>`; };
+const look = (s) => `--c: var(${s.c})${s.ink ? `; --ci: var(${s.ink})` : ''}`;
+const pill = (l) => { const s = service(l); return `<span class="pill" style="${look(s)}">${esc(s.label)}</span>`; };
 
 // ---------- render
 const panel = $('#panel');
@@ -137,7 +144,7 @@ function legs(p) {
     if (l.none) { rows.push(`<li class="ride ride--none"><div><p class="ride__name">${esc(s.label)}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}，今天已無班次</p></div></li>`); continue; }
     const name = l.kind === 'tra' ? `${esc(s.label)} ${esc(l.title.split(' ')[1] || '')}` : l.kind === 'bus' ? `客運 ${esc(leg.route)}` : `捷運${esc(s.label)}`;
     const note = l.kind === 'mrt' && !l.exact ? `，班距約 ${l.wait} 分` : l.arrEstimated ? `，到站依設定車程預估` : '';
-    rows.push(`<li class="ride" style="--c: var(${s.c})"><div><p class="ride__name">${name}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}${note}</p></div>
+    rows.push(`<li class="ride" style="${look(s)}"><div><p class="ride__name">${name}</p><p class="ride__route">${esc(l.from)} 到 ${esc(l.to)}${note}</p></div>
       <p class="ride__times">${n(fmt(l.dep))}到 ${fmt(l.arr)}</p></li>`);
   }
   return `<section class="section" aria-labelledby="legs-h"><h2 id="legs-h">乘車順序</h2><ol class="legs">${rows.join('')}</ol></section>`;
