@@ -124,7 +124,7 @@ Adapted from a third-party analysis of Figma's marketing design language (not an
 - **Magenta**: single-shot urgency, under three minutes to the door or a wait of 15 minutes or more.
 
 ### Named Rules
-- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon is three pills, orange, red and green, stepping down on navy.
+- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon, refined from the rider's own sketch, is a green three-peak mountain with an arched window holding a red and orange flame, over light-blue waves, on navy: the home in the mountains and the harbour city.
 
 ## Typography
 
