@@ -207,7 +207,13 @@ const choose = (anchor) => { state.chosen = anchor; render(); window.scrollTo({ 
 panel.addEventListener('click', (e) => { const b = e.target.closest('.dep'); if (b) choose(b.dataset.anchor); });
 panel.addEventListener('change', (e) => {
   if (e.target.id === 'pick-dep') choose(e.target.value);
-  if (e.target.id === 'pick-time' && e.target.value) { state.at = e.target.value.slice(0, 5); state.chosen = null; render(); }
+});
+// The time picker applies only when it closes (完成 on iPhone, OK on Android, or focus leaving it).
+// iOS fires change on every wheel stop, so applying on change would close the picker mid-scroll.
+panel.addEventListener('focusout', (e) => {
+  if (e.target.id !== 'pick-time') return;
+  const v = e.target.value.slice(0, 5);
+  if (v && v !== state.at) { state.at = v; state.chosen = null; render(); }
 });
 panel.addEventListener('click', (e) => { if (e.target.closest('#reset-time')) { state.at = null; state.chosen = null; render(); } });
 
