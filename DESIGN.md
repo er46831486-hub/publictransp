@@ -124,7 +124,7 @@ Adapted from a third-party analysis of Figma's marketing design language (not an
 - **Magenta**: single-shot urgency, under three minutes to the door or a wait of 15 minutes or more.
 
 ### Named Rules
-- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon, refined from the rider's own sketch, is a green three-peak mountain with an arched window holding a red and orange flame, over light-blue waves, on navy: the home in the mountains and the harbour city.
+- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon, chosen from three refinements of the rider's sketch, is a cut-paper landscape: cream sky with an orange sun, three layered green peaks with a lit arched window at the foot, and a full-width blue sea with white waves.
 
 ## Typography
 
@@ -155,7 +155,7 @@ Pills for every control and for the trip segments; 16px corners on ride and depa
 - **App bar** (sticky, translucent): app icon, name 回城離鄉, clock, round menu button.
 - **Tab bar** (fixed bottom): 往屏東 / 往高雄 as pills with arrow icons; 往屏東 is the default on open.
 - **Side drawer** from the right: settings as native dropdowns in ruled rows, bus routes as checkboxes, data notes at the end.
-- **Departure dropdown**: a pill beside the 出門時間 heading opens a native select of every departure.
+- **Departure tools** beside the 出門時間 heading: a clock pill opens the native time picker (lime when a custom time is set, with a small reset), and a pill opens a native select of every departure.
 - **Fixed scale**: pinch and double-tap zoom are disabled by request; every select and input is 16px or larger so iOS never zooms on focus.
 
 ## Do's and Don'ts

@@ -56,14 +56,21 @@ main { display: grid; gap: var(--s-8); padding: var(--s-4) 0 calc(96px + env(saf
 
 /* the departure dropdown: a native select dressed as a pill */
 .picker { position: relative; display: inline-flex; }
-.picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
 .picker__label {
   display: inline-flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 var(--s-4); border: 1px solid var(--c-ink); border-radius: var(--r-pill);
   font-size: var(--t-sm); font-weight: 700; pointer-events: none; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .picker__label::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
 .picker:hover .picker__label { background: var(--c-ink); color: var(--c-canvas); }
-.picker:has(select:focus-visible) .picker__label { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.picker:has(select:focus-visible, input:focus-visible) .picker__label { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.picker select, .picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.section__tools { display: flex; align-items: center; gap: var(--s-2); }
+.picker--time .picker__label { gap: var(--s-1); padding: 0 var(--s-3); border-color: var(--c-hairline); font-weight: 700; }
+.picker--time .picker__label::after { display: none; }
+.picker--time .picker__label svg { width: 16px; height: 16px; }
+.picker--time.is-set .picker__label { background: var(--c-lime); border-color: var(--c-lime); color: var(--c-ink); }
+.reset-time { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: calc(var(--s-1) * -1); border: 0; border-radius: var(--r-pill); background: var(--c-soft); color: var(--c-ink); font-size: var(--t-lg); line-height: 1; cursor: pointer; }
+.reset-time:hover { background: var(--c-hairline); }
 
 /* ---------- Hero colour block: navy, the door time in light display type */
 .hero { padding: var(--s-6); border-radius: var(--r-lg); background: var(--c-navy); color: var(--c-navy-ink); }

@@ -1,5 +1,5 @@
 // Offline shell + last good timetable. Bump VERSION when shipping new code.
-const VERSION = 'commute-v7';
+const VERSION = 'commute-v8';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/tokens.css', 'css/zev-hei.css', 'assets/fonts/carlito-latin-400-normal.woff2', 'assets/fonts/carlito-latin-700-normal.woff2', 'js/app.js', 'js/planner.js', 'js/route.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

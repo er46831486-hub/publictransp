@@ -15,7 +15,10 @@ let settings = { ...DEFAULTS, ...store.get('settings', {}) };
 
 const params = new URLSearchParams(location.search);
 const DATA_URL = params.get('data') || 'data/timetable.json';
-const state = { data: null, status: 'loading', error: '', dir: params.get('dir') === 'back' ? 'back' : 'out', chosen: null };
+const state = { data: null, status: 'loading', error: '', dir: params.get('dir') === 'back' ? 'back' : 'out', chosen: null, at: null };
+
+// The moment plans count from: now, or the time the rider picked (today, Taipei).
+const whenDate = () => (state.at ? new Date(`${taipeiNow().date}T${state.at}:00+08:00`) : new Date());
 
 // ---------- data: network first, the service worker keeps the last good copy
 async function load() {
@@ -63,7 +66,7 @@ function render() {
   if (state.status === 'empty') return (panel.innerHTML = emptyState());
   if (state.status === 'error') return (panel.innerHTML = msg('讀不到時刻表', `<p>網路斷了，而且手機裡還沒有存過時刻表。連上網路後再開一次。</p><p>錯誤：${esc(state.error)}</p>`));
 
-  const res = plan(state.data, state.dir, new Date(), settings);
+  const res = plan(state.data, state.dir, whenDate(), settings);
   if (res.error === 'no-tra-date') return (panel.innerHTML = msg('時刻表過期了', `<p>裡面沒有今天的台鐵班次。自動同步可能停了：到 GitHub 的 Actions 頁面重新執行「同步時刻表並部署」。</p>`));
   if (!res.plans.length) return (panel.innerHTML = msg('排不出完整行程', `<p>今天和明天都找不到可以接上的班次。到設定檢查勾選的公車路線，或台鐵是否只選了區間車。</p>`));
 
@@ -98,7 +101,8 @@ function board(p, res, now) {
   const to = state.dir === 'out' ? ROUTE.bus.homeName : '哈瑪星';
   const left = p.leave - now.min;
   let due;
-  if (res.day === 'tomorrow') due = `<p class="hero__due">今天已無班次，明天最早</p>`;
+  if (state.at) due = `<p class="hero__due">${res.day === 'tomorrow' ? '當天已無班次，明天' : n(state.at) + ' 之後'}最早的一班</p>`;
+  else if (res.day === 'tomorrow') due = `<p class="hero__due">今天已無班次，明天最早</p>`;
   else if (left < 1) due = `<p class="hero__due is-now">現在出門</p>`;
   else if (left < 100) due = `<p class="hero__due${left < 3 ? ' is-now' : ''}">還有 ${n(Math.floor(left))} 分鐘出門</p>`;
   else due = `<p class="hero__due">還有 ${n(`${Math.floor(left / 60)} 小時 ${Math.floor(left % 60)}`)} 分出門</p>`;
@@ -117,7 +121,7 @@ function trip(p, from, to) {
     if (l.dep == null || l.none) continue;
     if (l.kind === 'walk') { segs.push({ w: l.arr - l.dep, gap: true }); t = l.arr; continue; }
     if (l.dep - t > 0.5) segs.push({ w: l.dep - t, gap: true });
-    const s = service(l); segs.push({ w: l.arr - l.dep, c: s.c, label: s.label });
+    const s = service(l.kind === 'tra' ? { ...l, type: l.title.split(' ')[0] } : l.kind === 'bus' ? { ...l, route: l.title.replace('屏東客運 ', '') } : l); segs.push({ w: l.arr - l.dep, c: s.c, label: s.label });
     t = l.arr;
   }
   if (p.arrive != null && p.arrive - t > 0.5) segs.push({ w: p.arrive - t, gap: true });
@@ -172,7 +176,11 @@ function departures(res, chosen) {
   const head = res.day === 'tomorrow' ? '明天的出門時間' : '出門時間';
   return `<section class="section" aria-labelledby="deps-h">
     <div class="section__head"><h2 id="deps-h">${head}</h2>
+      <div class="section__tools">
+      <label class="picker picker--time${state.at ? ' is-set' : ''}"><span class="visually-hidden">自訂出發時間</span><input type="time" id="pick-time" value="${state.at || fmt(taipeiNow().min)}"><span class="picker__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${state.at ? state.at : '現在'}</span></label>
+      ${state.at ? '<button class="reset-time" type="button" id="reset-time" aria-label="改回現在">×</button>' : ''}
       <label class="picker"><span class="visually-hidden">選擇其他班次</span><select id="pick-dep">${opts}</select><span class="picker__label">全部 ${all.length} 班</span></label>
+      </div>
     </div>
     <ol class="deps">${rows}</ol></section>`;
 }
@@ -197,7 +205,11 @@ tabbar.addEventListener('keydown', (e) => {
 });
 const choose = (anchor) => { state.chosen = anchor; render(); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
 panel.addEventListener('click', (e) => { const b = e.target.closest('.dep'); if (b) choose(b.dataset.anchor); });
-panel.addEventListener('change', (e) => { if (e.target.id === 'pick-dep') choose(e.target.value); });
+panel.addEventListener('change', (e) => {
+  if (e.target.id === 'pick-dep') choose(e.target.value);
+  if (e.target.id === 'pick-time' && e.target.value) { state.at = e.target.value.slice(0, 5); state.chosen = null; render(); }
+});
+panel.addEventListener('click', (e) => { if (e.target.closest('#reset-time')) { state.at = null; state.chosen = null; render(); } });
 
 // side drawer: settings and data notes
 const drawer = $('#menu'), form = $('#settings-form');
@@ -230,7 +242,7 @@ let lastTouch = 0;
 document.addEventListener('touchend', (e) => { const t = Date.now(); if (t - lastTouch < 320) e.preventDefault(); lastTouch = t; }, { passive: false });
 
 // tick: the countdown moves, and a door time that has passed drops off
-setInterval(() => { if (!drawer.open && document.activeElement?.id !== 'pick-dep') render(); }, 15000);
+setInterval(() => { if (!drawer.open && !['pick-dep', 'pick-time'].includes(document.activeElement?.id)) render(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
