@@ -34,14 +34,18 @@ async function token() {
 let TOKEN = '';
 async function get(path, { optional = false } = {}) {
   const url = BASE + path + (path.includes('?') ? '&' : '?') + '%24format=JSON';
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 7; attempt++) {
     const r = await fetch(url, { headers: { authorization: `Bearer ${TOKEN}`, 'accept-encoding': 'gzip' } });
-    if (r.status === 429) { await sleep(1500 * (attempt + 1)); continue; }
+    if (r.status === 429) {
+      const wait = Number(r.headers.get('retry-after')) * 1000 || 3000 * 2 ** attempt;
+      console.warn(`  429 on ${path}, waiting ${Math.round(wait / 1000)}s`);
+      await sleep(wait); continue;
+    }
     if (!r.ok) {
       if (optional) { console.warn(`  skip ${path}: ${r.status}`); return null; }
       throw new Error(`${path}: ${r.status} ${(await r.text()).slice(0, 200)}`);
     }
-    await sleep(250); // stay under the per-second limit
+    await sleep(700); // stay under the per-second limit
     return r.json();
   }
   throw new Error(`${path}: rate limited`);
@@ -141,7 +145,7 @@ async function bus() {
       if (zh(sub.RouteName) !== route && !zh(sub.SubRouteName).startsWith(route)) continue;
       for (const tt of sub.Timetables || []) {
         const st = tt.StopTimes || [];
-        const at = (names) => st.find((s) => names.some((n) => zh(s.StopName).includes(n)));
+        const at = (names) => st.find((s) => names.includes(zh(s.StopName)));
         const hub = at(ROUTE.bus.hub), home = at(ROUTE.bus.home);
         const days = daysOf(tt.ServiceDay);
         const time = (s) => s && hhmm(s.DepartureTime || s.ArrivalTime);
@@ -158,7 +162,7 @@ async function bus() {
     console.log(`  bus ${route} (${kind}): ${trips.out.length} out / ${trips.back.length} back so far`);
   }
   for (const k of ['out', 'back']) trips[k].sort((a, b) => a.dep.localeCompare(b.dep));
-  const homeMatches = Object.keys(stopsSeen).filter((n) => ROUTE.bus.home.some((h) => n.includes(h)));
+  const homeMatches = Object.keys(stopsSeen).filter((n) => ROUTE.bus.home.includes(n));
   return { ...trips, homeStops: homeMatches };
 }
 

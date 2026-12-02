@@ -141,7 +141,7 @@ function planBack(data, now, s) {
       leave, anchor: bus.route + '@' + bus.dep,
       arrive: o ? o.arr : null,
       legs: [
-        { kind: 'walk', title: '走到復興村站牌', dep: leave, arr: bus.depMin, mins: s.walkHomeBus },
+        { kind: 'walk', title: '走到復興新村站牌', dep: leave, arr: bus.depMin, mins: s.walkHomeBus },
         { kind: 'bus', title: `屏東客運 ${bus.route}`, from: ROUTE.bus.homeName, to: ROUTE.bus.hubName, dep: bus.depMin, arr: bus.arrMin, exact: !bus.arrEstimated, arrEstimated: bus.arrEstimated },
         { kind: 'xfer', title: '走到屏東車站', mins: s.xferBus, wait: tr.depMin - bus.arrMin - s.xferBus },
         { kind: 'tra', title: `${tr.type} ${tr.no}`, from: ROUTE.tra.b, to: ROUTE.tra.a, dep: tr.depMin, arr: tr.arrMin, exact: true },

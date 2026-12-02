@@ -87,7 +87,7 @@ function countdown(mins) {
 
 function ticket(p, res, now) {
   const anchorLeg = state.dir === 'out' ? p.legs.find((l) => l.kind === 'tra') : p.legs.find((l) => l.kind === 'bus');
-  const where = state.dir === 'out' ? `${anchorLeg.title}，${fmt(anchorLeg.dep)} 高雄開` : `${anchorLeg.title}，${fmt(anchorLeg.dep)} 復興村開`;
+  const where = state.dir === 'out' ? `${anchorLeg.title}，${fmt(anchorLeg.dep)} 高雄開` : `${anchorLeg.title}，${fmt(anchorLeg.dep)} 復興新村開`;
   const dest = state.dir === 'out' ? '到住處' : '到哈瑪星站';
   const arrive = p.arrive == null ? '<dd>查無<span class="sub">接駁班次</span></dd>' : `<dd>${fmt(p.arrive)}<span class="sub">${dest}${p.legs.some((l) => l.arrEstimated) ? '，公車車程為預估' : ''}</span></dd>`;
   if (res.day === 'tomorrow') {

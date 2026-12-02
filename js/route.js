@@ -19,7 +19,7 @@ export const ROUTE = {
     { id: 'b-orange', line: 'O', from: 'O5', to: 'O1', fromName: '美麗島', toName: '哈瑪星', lineName: '橘線', dir: -1 },
   ],
   tra: { a: '高雄', b: '屏東' },
-  bus: { routes: ['8202', '8203', '8208'], hub: ['屏東轉運站', '屏東轉運'], home: ['復興興村', '復興村', '復興'], hubName: '屏東轉運站', homeName: '復興村' },
+  bus: { routes: ['8202', '8203', '8208'], hub: ['屏東轉運站'], home: ['復興新村'], hubName: '屏東轉運站', homeName: '復興新村' },
 };
 
 // A train runs our way when its destination lies past the alight station.
@@ -34,8 +34,8 @@ export const DEFAULTS = {
   xferMrt: 4,       // 美麗島 橘線 ↔ 紅線
   xferTra: 6,       // 捷運高雄車站 ↔ 台鐵月台
   xferBus: 5,       // 屏東車站 ↔ 屏東轉運站
-  walkHomeBus: 5,   // 復興村站牌 ↔ 住處
-  busRide: 30,      // 轉運站 ↔ 復興村 車程（時刻表只給發車時間時使用）
+  walkHomeBus: 5,   // 復興新村站牌 ↔ 住處
+  busRide: 30,      // 轉運站 ↔ 復興新村 車程（時刻表只給發車時間時使用）
   routes: ['8202', '8203', '8208'],
   trainTypes: 'all',
 };
