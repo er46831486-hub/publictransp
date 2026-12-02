@@ -1,5 +1,6 @@
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 300 600; font-display: swap; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 300 600; font-display: swap; src: url("../assets/fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@import url("./zev-hei.css");
+@font-face { font-family: "Carlito"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/carlito-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Carlito"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/carlito-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* Figma-style system: monochrome frame, pastel colour blocks, pill controls */
 :root {
@@ -27,10 +28,11 @@
   --c-magenta: #ff3d8b; /* single-shot urgency */
   --c-focus: #000000;
 
-  --font: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  /* Latin: Calibri where installed, Carlito (metric-identical, OFL) everywhere else; Chinese: Zev Hei TC */
+  --font: "Calibri", "Carlito", "Zev Hei TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 
   --t-xs: 0.75rem; --t-sm: 0.875rem; --t-md: 1rem; --t-lg: 1.125rem; --t-xl: 1.375rem; --t-2xl: 1.625rem; --t-door: 5.5rem;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
   --r-md: 8px; --r-card: 16px; --r-lg: 24px; --r-pill: 999px;
-  --dur: 180ms; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms; --dur-in: 260ms; --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -1,6 +1,6 @@
 {
-  "name": "通勤票：哈瑪星到復興新村",
-  "short_name": "通勤票",
+  "name": "回城離鄉",
+  "short_name": "回城離鄉",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,35 +2,29 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>通勤票</title>
-  <meta name="description" content="哈瑪星到復興新村的通勤時刻：何時出門、每段轉乘、幾點到。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>回城離鄉</title>
+  <meta name="description" content="哈瑪星與屏東復興新村之間的通勤時刻：何時出門、每段轉乘、幾點到。">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="通勤票">
+  <meta name="apple-mobile-web-app-title" content="回城離鄉">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <div class="top__row">
-        <p class="top__name">通勤票</p>
-        <p class="top__clock" id="clock"></p>
-        <button class="round" type="button" id="open-settings" aria-haspopup="dialog" aria-label="設定">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-        </button>
-      </div>
-      <div class="tabs" role="tablist" aria-label="方向">
-        <button role="tab" id="tab-out" aria-selected="true" aria-controls="panel" data-dir="out">去程<span>往復興新村</span></button>
-        <button role="tab" id="tab-back" aria-selected="false" aria-controls="panel" data-dir="back" tabindex="-1">返程<span>往哈瑪星</span></button>
-      </div>
+  <header class="appbar">
+    <div class="wrap appbar__row">
+      <img class="appbar__icon" src="icons/icon-192.png" width="28" height="28" alt="">
+      <p class="appbar__name">回城離鄉</p>
+      <p class="appbar__clock" id="clock"></p>
+      <button class="round" type="button" id="open-menu" aria-haspopup="dialog" aria-controls="menu" aria-label="選單與設定">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
 
@@ -41,28 +35,49 @@
         <p>開啟 JavaScript 才能計算下一班車。</p>
       </section>
     </main>
-    <footer class="foot" id="foot"></footer>
   </div>
 
-  <dialog class="sheet" id="settings" aria-labelledby="settings-head">
-    <div class="sheet__head">
-      <h2 id="settings-head">設定</h2>
-      <button class="round" type="button" id="close-settings" aria-label="關閉">
+  <nav class="tabbar" aria-label="方向">
+    <div class="tabbar__inner" role="tablist">
+      <button role="tab" id="tab-out" aria-selected="true" aria-controls="panel" data-dir="out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        往屏東
+      </button>
+      <button role="tab" id="tab-back" aria-selected="false" aria-controls="panel" data-dir="back" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+        往高雄
+      </button>
+    </div>
+  </nav>
+
+  <dialog class="drawer" id="menu" aria-labelledby="menu-head">
+    <div class="drawer__head">
+      <h2 id="menu-head">設定</h2>
+      <button class="round" type="button" id="close-menu" aria-label="關閉">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <form method="dialog" class="sheet__body" id="settings-form">
+    <form method="dialog" class="drawer__body" id="settings-form">
       <p class="hint">分鐘數是預估值，依你自己的腳程調整。</p>
 
       <fieldset>
         <legend>步行與轉乘</legend>
         <div class="rows">
-          <label class="row" for="s-walkHomeMrt"><span>住處到哈瑪星站</span><input id="s-walkHomeMrt" name="walkHomeMrt" type="number" inputmode="numeric" min="0" max="60" required><span>分</span></label>
-          <label class="row" for="s-xferMrt"><span>美麗島 橘線換紅線</span><input id="s-xferMrt" name="xferMrt" type="number" inputmode="numeric" min="0" max="30" required><span>分</span></label>
-          <label class="row" for="s-xferTra"><span>高雄車站 捷運換台鐵</span><input id="s-xferTra" name="xferTra" type="number" inputmode="numeric" min="0" max="30" required><span>分</span></label>
-          <label class="row" for="s-xferBus"><span>屏東車站到轉運站</span><input id="s-xferBus" name="xferBus" type="number" inputmode="numeric" min="0" max="30" required><span>分</span></label>
-          <label class="row" for="s-walkHomeBus"><span>復興新村站牌到住處</span><input id="s-walkHomeBus" name="walkHomeBus" type="number" inputmode="numeric" min="0" max="60" required><span>分</span></label>
-          <label class="row" for="s-busRide"><span>公車車程（時刻表缺到站時間時用）</span><input id="s-busRide" name="busRide" type="number" inputmode="numeric" min="5" max="120" required><span>分</span></label>
+          <label class="row"><span>住處到哈瑪星站</span><select name="walkHomeMrt" data-range="0,30"></select></label>
+          <label class="row"><span>美麗島 橘線換紅線</span><select name="xferMrt" data-range="0,20"></select></label>
+          <label class="row"><span>高雄車站 捷運換台鐵</span><select name="xferTra" data-range="0,20"></select></label>
+          <label class="row"><span>屏東車站到轉運站</span><select name="xferBus" data-range="0,20"></select></label>
+          <label class="row"><span>復興新村站牌到住處</span><select name="walkHomeBus" data-range="0,30"></select></label>
+          <label class="row"><span>公車車程（時刻表缺到站時間時用）</span><select name="busRide" data-range="5,60"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>台鐵車種</legend>
+        <div class="rows">
+          <label class="row"><span>要搭的車種</span>
+            <select name="trainTypes"><option value="all">全部車種</option><option value="local">只搭區間車</option></select>
+          </label>
         </div>
       </fieldset>
 
@@ -75,18 +90,12 @@
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>台鐵車種</legend>
-        <div class="rows">
-          <label class="row row--check"><input type="radio" name="trainTypes" value="all"><span>全部車種</span></label>
-          <label class="row row--check"><input type="radio" name="trainTypes" value="local"><span>只搭區間車</span></label>
-        </div>
-      </fieldset>
-
-      <div class="sheet__actions">
+      <div class="drawer__actions">
         <button class="btn" type="button" id="reset-settings">恢復預設</button>
         <button class="btn btn--primary" type="submit" value="save">儲存</button>
       </div>
+
+      <div class="about" id="about"></div>
     </form>
   </dialog>
 

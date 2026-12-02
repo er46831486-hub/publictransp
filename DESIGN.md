@@ -1,5 +1,5 @@
 ---
-name: 通勤票
+name: 回城離鄉
 description: A Figma-style commute screen: monochrome frame, pastel colour blocks per service, pill controls.
 colors:
   canvas: "#ffffff"
@@ -21,33 +21,33 @@ colors:
   magenta: "#ff3d8b"
 typography:
   door:
-    fontFamily: "Inter, -apple-system, PingFang TC, sans-serif"
+    fontFamily: "Calibri, Carlito, Zev Hei TC, sans-serif"
     fontSize: "5.5rem"
-    fontWeight: 300
+    fontWeight: 400
     lineHeight: 0.95
     letterSpacing: "-0.045em"
   time:
-    fontFamily: "Inter, -apple-system, PingFang TC, sans-serif"
+    fontFamily: "Calibri, Carlito, Zev Hei TC, sans-serif"
     fontSize: "1.625rem"
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: "-0.03em"
   heading:
-    fontFamily: "Inter, -apple-system, PingFang TC, sans-serif"
+    fontFamily: "Calibri, Carlito, Zev Hei TC, sans-serif"
     fontSize: "1.375rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Inter, -apple-system, PingFang TC, sans-serif"
+    fontFamily: "Calibri, Carlito, Zev Hei TC, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "-0.01em"
   label:
-    fontFamily: "Inter, -apple-system, PingFang TC, sans-serif"
+    fontFamily: "Calibri, Carlito, Zev Hei TC, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.2
 rounded:
   md: "8px"
@@ -103,7 +103,7 @@ components:
     typography: "{typography.label}"
 ---
 
-# Design System: 通勤票
+# Design System: 回城離鄉
 
 ## Overview
 
@@ -125,7 +125,7 @@ Adapted from a third-party analysis of Figma's marketing design language (not an
 
 ## Typography
 
-Inter (variable, self-hosted) for Latin and figures, PingFang TC on iPhone for Chinese. Hierarchy comes from weight more than size; figures are tabular.
+Latin and figures in Calibri where installed, otherwise Carlito (its open, metric-identical twin, self-hosted); Chinese in Zev Hei TC 宙黑體, N variant, self-hosted and subset to the app's characters (see `assets/fonts/FONTS.md`). Two weights only, 400 and 700; figures are tabular.
 
 - **door** 5.5rem weight 300, tight tracking: once per screen, on the hero block.
 - **time** 1.625rem weight 400: door times in the list and ride times.
@@ -134,7 +134,7 @@ Inter (variable, self-hosted) for Latin and figures, PingFang TC on iPhone for C
 
 ## Layout
 
-Single column, max 30rem, 16px gutters. Order: tabs, hero block, departures, ride order, footer. 32px between sections. The hero and the chosen departure fit the first viewport on a 390×844 phone.
+Single column, max 30rem, 16px gutters, between a sticky app bar and a fixed bottom tab bar. Order: hero block, departures, ride order. 32px between sections. The hero and the chosen departure fit the first viewport on a 390×844 phone.
 
 ## Elevation & Depth
 
@@ -149,7 +149,11 @@ Pills for every control and for the trip segments; 16px corners on ride and depa
 - **Hero block**: countdown line, door time, the train or bus it catches, the trip as a row of pills sized by minutes (rides in their pastel, walking and waiting as translucent pills), origin and destination times beneath.
 - **Departure list**: hairline rows; door time, service pill with its departure, arrival. The chosen row is a lime block.
 - **Ride order**: each ride a pastel block with name, from and to, departure and arrival; transfers as plain muted lines between blocks.
-- **Controls**: black and white pill tabs, round 44px icon buttons on soft grey, pill buttons in settings.
+- **App bar** (sticky, translucent): app icon, name 回城離鄉, clock, round menu button.
+- **Tab bar** (fixed bottom): 往屏東 / 往高雄 as pills with arrow icons; 往屏東 is the default on open.
+- **Side drawer** from the right: settings as native dropdowns in ruled rows, bus routes as checkboxes, data notes at the end.
+- **Departure dropdown**: a pill beside the 出門時間 heading opens a native select of every departure.
+- **Fixed scale**: pinch and double-tap zoom are disabled by request; every select and input is 16px or larger so iOS never zooms on focus.
 
 ## Do's and Don'ts
 

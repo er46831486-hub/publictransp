@@ -1,4 +1,4 @@
-import { plan, fmt, taipeiNow, defaultDirection } from './planner.js';
+import { plan, fmt, taipeiNow } from './planner.js';
 import { DEFAULTS, ROUTE } from './route.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -15,7 +15,7 @@ let settings = { ...DEFAULTS, ...store.get('settings', {}) };
 
 const params = new URLSearchParams(location.search);
 const DATA_URL = params.get('data') || 'data/timetable.json';
-const state = { data: null, status: 'loading', error: '', dir: params.get('dir') || defaultDirection(), chosen: null, showAll: false };
+const state = { data: null, status: 'loading', error: '', dir: params.get('dir') === 'back' ? 'back' : 'out', chosen: null };
 
 // ---------- data: network first, the service worker keeps the last good copy
 async function load() {
@@ -46,12 +46,12 @@ const panel = $('#panel');
 function render() {
   const now = taipeiNow();
   $('#clock').innerHTML = `週${WEEK[now.weekday]} ${n(fmt(now.min))}`;
-  for (const b of document.querySelectorAll('.tabs button')) {
+  for (const b of document.querySelectorAll('.tabbar button')) {
     const on = b.dataset.dir === state.dir;
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
     if (on) panel.setAttribute('aria-labelledby', b.id);
   }
-  renderFoot();
+  renderAbout();
   if (state.status === 'loading') return (panel.innerHTML = `<section class="skel" aria-busy="true"><i></i><i></i><i></i><span class="visually-hidden">讀取時刻表</span></section>`);
   if (state.status === 'empty') return (panel.innerHTML = emptyState());
   if (state.status === 'error') return (panel.innerHTML = msg('讀不到時刻表', `<p>網路斷了，而且手機裡還沒有存過時刻表。連上網路後再開一次。</p><p>錯誤：${esc(state.error)}</p>`));
@@ -115,7 +115,7 @@ function trip(p, from, to) {
   }
   if (p.arrive != null && p.arrive - t > 0.5) segs.push({ w: p.arrive - t, gap: true });
   const total = p.arrive == null ? null : Math.round(p.arrive - p.leave);
-  const bar = segs.map((s) => `<span class="trip__seg${s.gap ? ' trip__seg--gap' : ''}" style="--w: ${s.w.toFixed(1)}${s.c ? `; --c: var(${s.c})` : ''}">${s.label && s.w >= 12 ? esc(s.label) : ''}</span>`).join('');
+  const bar = segs.map((s) => `<span class="trip__seg${s.gap ? ' trip__seg--gap' : ''}" style="--w: ${s.w.toFixed(1)}${s.c ? `; --c: var(${s.c})` : ''}" title="${esc(s.label || '步行與等車')}"></span>`).join('');
   return `<div class="trip">
     <div class="trip__bar" role="img" aria-label="全程${total == null ? '' : ` ${total} 分`}，淡色段為步行、轉乘與候車">${bar}</div>
     <div class="trip__ends"><span>${esc(from)}${n(fmt(p.leave))}</span><span>${esc(to)}${p.arrive == null ? '<span class="num">查無接駁</span>' : n(fmt(p.arrive))}</span></div>
@@ -144,10 +144,11 @@ function legs(p) {
 }
 const step = (left, right) => `<li class="step"><span>${left}</span><span>${right}</span></li>`;
 
-// Later departures: a hairline list, the chosen one on a lime block.
+// Departures: the next four as a list, every one of today's in a dropdown.
 function departures(res, chosen) {
   const all = res.plans;
-  const shown = state.showAll ? all : all.slice(0, 4);
+  const idx = all.indexOf(chosen);
+  const shown = idx < 4 ? all.slice(0, 4) : [...all.slice(0, 3), chosen];
   const rows = shown.map((p) => {
     const a = anchorLeg(p);
     const leg = a.kind === 'tra' ? { kind: 'tra', type: a.title.split(' ')[0] } : { kind: 'bus', route: a.title.replace('屏東客運 ', '') };
@@ -157,59 +158,72 @@ function departures(res, chosen) {
       <span class="dep__arr">${p.arrive == null ? '<span class="num">查無</span>' : n(fmt(p.arrive))}抵達</span>
     </button></li>`;
   }).join('');
-  const more = all.length > 4 ? `<button class="more" type="button" data-more>${state.showAll ? '只看接下來 4 班' : `顯示全部 ${all.length} 班`}</button>` : '';
+  const opts = all.map((p) => {
+    const a = anchorLeg(p);
+    return `<option value="${esc(p.anchor)}"${p === chosen ? ' selected' : ''}>${fmt(p.leave)} 出門，${esc(a.title.replace('屏東客運 ', ''))}，${p.arrive == null ? '查無接駁' : `${fmt(p.arrive)} 抵達`}</option>`;
+  }).join('');
   const head = res.day === 'tomorrow' ? '明天的出門時間' : '出門時間';
-  return `<section class="section" aria-labelledby="deps-h"><h2 id="deps-h">${head}</h2><ol class="deps">${rows}</ol>${more}</section>`;
+  return `<section class="section" aria-labelledby="deps-h">
+    <div class="section__head"><h2 id="deps-h">${head}</h2>
+      <label class="picker"><span class="visually-hidden">選擇其他班次</span><select id="pick-dep">${opts}</select><span class="picker__label">全部 ${all.length} 班</span></label>
+    </div>
+    <ol class="deps">${rows}</ol></section>`;
 }
 
-function renderFoot() {
+function renderAbout() {
   const d = state.data;
   const when = d ? new Date(d.generatedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : null;
-  $('#foot').innerHTML = `${when ? `<p>時刻表更新於 ${when}</p>` : ''}<p>資料來源：<a href="https://tdx.transportdata.tw/" rel="noopener">交通部 TDX 運輸資料流通服務</a>。實際發車以現場公告為準。</p>`;
+  $('#about').innerHTML = `<h3>資料</h3>${when ? `<p>時刻表更新於 ${when}，每天清晨自動更新。</p>` : ''}<p>來源：<a href="https://tdx.transportdata.tw/" rel="noopener">交通部 TDX 運輸資料流通服務</a>。實際發車以現場公告為準。</p>`;
 }
 
 // ---------- interaction
-const seg = $('.tabs');
-function setDir(dir) { state.dir = dir; state.chosen = null; state.showAll = false; render(); }
-seg.addEventListener('click', (e) => {
+const tabbar = $('.tabbar');
+function setDir(dir) { state.dir = dir; state.chosen = null; render(); window.scrollTo(0, 0); }
+tabbar.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-dir]'); if (!b) return;
   setDir(b.dataset.dir); b.focus();
 });
-seg.addEventListener('keydown', (e) => {
+tabbar.addEventListener('keydown', (e) => {
   if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   setDir(state.dir === 'out' ? 'back' : 'out');
-  $(`.tabs button[data-dir="${state.dir}"]`).focus();
+  $(`.tabbar button[data-dir="${state.dir}"]`).focus();
 });
-panel.addEventListener('click', (e) => {
-  if (e.target.closest('[data-more]')) { state.showAll = !state.showAll; render(); $('[data-more]')?.focus(); return; }
-  const b = e.target.closest('.dep'); if (!b) return;
-  state.chosen = b.dataset.anchor; render();
-  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-});
+const choose = (anchor) => { state.chosen = anchor; render(); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+panel.addEventListener('click', (e) => { const b = e.target.closest('.dep'); if (b) choose(b.dataset.anchor); });
+panel.addEventListener('change', (e) => { if (e.target.id === 'pick-dep') choose(e.target.value); });
 
-// settings sheet
-const dlg = $('#settings'), form = $('#settings-form');
+// side drawer: settings and data notes
+const drawer = $('#menu'), form = $('#settings-form');
 const KEYS = ['walkHomeMrt', 'xferMrt', 'xferTra', 'xferBus', 'walkHomeBus', 'busRide'];
+for (const sel of form.querySelectorAll('select[data-range]')) {
+  const [lo, hi] = sel.dataset.range.split(',').map(Number);
+  for (let v = lo; v <= hi; v++) sel.add(new Option(`${v} 分鐘`, v));
+}
 function fillForm() {
   for (const k of KEYS) form.elements[k].value = settings[k];
+  form.elements.trainTypes.value = settings.trainTypes;
   for (const c of form.querySelectorAll('input[name="routes"]')) c.checked = settings.routes.includes(c.value);
-  for (const r of form.querySelectorAll('input[name="trainTypes"]')) r.checked = r.value === settings.trainTypes;
 }
-$('#open-settings').addEventListener('click', () => { fillForm(); dlg.showModal(); });
-$('#close-settings').addEventListener('click', () => dlg.close());
+$('#open-menu').addEventListener('click', () => { fillForm(); drawer.showModal(); });
+$('#close-menu').addEventListener('click', () => drawer.close());
+drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
 $('#reset-settings').addEventListener('click', () => { settings = { ...DEFAULTS }; fillForm(); });
-form.addEventListener('submit', (e) => {
-  if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+form.addEventListener('submit', () => {
   const next = { ...settings };
   for (const k of KEYS) next[k] = Number(form.elements[k].value);
+  next.trainTypes = form.elements.trainTypes.value;
   next.routes = [...form.querySelectorAll('input[name="routes"]:checked')].map((c) => c.value);
   if (!next.routes.length) next.routes = [...ROUTE.bus.routes];
-  next.trainTypes = form.querySelector('input[name="trainTypes"]:checked')?.value || 'all';
   settings = next; store.set('settings', settings); state.chosen = null; render();
 });
 
+// fixed scale: no pinch or double-tap zoom, as the rider asked
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+let lastTouch = 0;
+document.addEventListener('touchend', (e) => { const t = Date.now(); if (t - lastTouch < 320) e.preventDefault(); lastTouch = t; }, { passive: false });
+
 // tick: the countdown moves, and a door time that has passed drops off
-setInterval(() => { if (!dlg.open) render(); }, 15000);
+setInterval(() => { if (!drawer.open && document.activeElement?.id !== 'pick-dep') render(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
