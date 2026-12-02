@@ -1,5 +1,5 @@
 ---
-name: 回城離鄉
+name: 通勤的人
 description: A Figma-style commute screen: monochrome frame, pastel colour blocks per service, pill controls.
 colors:
   canvas: "#ffffff"
@@ -106,7 +106,7 @@ components:
     typography: "{typography.label}"
 ---
 
-# Design System: 回城離鄉
+# Design System: 通勤的人
 
 ## Overview
 
@@ -124,7 +124,7 @@ Adapted from a third-party analysis of Figma's marketing design language (not an
 - **Magenta**: single-shot urgency, under three minutes to the door or a wait of 15 minutes or more.
 
 ### Named Rules
-- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon, chosen from three refinements of the rider's sketch, is a cut-paper landscape: cream sky with an orange sun, three layered green peaks with a lit arched window at the foot, and a full-width blue sea with white waves.
+- **One pastel, one service.** A pastel always means the same ride everywhere: the trip pills, the departure pills and the ride blocks. The icon, from the rider's second sketch, is a Japanese-style line drawing on pale yellow: a single navy monoline bus side view with four true-circle windows (four commuters), a front window, two wheels and a ground line.
 
 ## Typography
 
@@ -152,7 +152,7 @@ Pills for every control and for the trip segments; 16px corners on ride and depa
 - **Hero block**: countdown line, door time, the train or bus it catches, the trip as a row of pills sized by minutes (rides in their pastel, walking and waiting as translucent pills), origin and destination times beneath.
 - **Departure list**: hairline rows; door time, service pill with its departure, arrival. The chosen row is a lime block.
 - **Ride order**: each ride a pastel block with name, from and to, departure and arrival; transfers as plain muted lines between blocks.
-- **App bar** (sticky, translucent): app icon, name 回城離鄉, clock, round menu button.
+- **App bar** (sticky, translucent): app icon, name 通勤的人, clock, round menu button.
 - **Tab bar** (fixed bottom): 往屏東 / 往高雄 as pills with arrow icons; 往屏東 is the default on open.
 - **Side drawer** from the right: settings as native dropdowns in ruled rows, bus routes as checkboxes, data notes at the end.
 - **Departure tools** beside the 出門時間 heading: a clock pill opens the native time picker (lime when a custom time is set, with a small reset), and a pill opens a native select of every departure.
