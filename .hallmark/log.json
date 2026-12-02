@@ -1,0 +1,18 @@
+[
+ {
+  "shape": "app screen",
+  "scope": "app",
+  "theme": "hum",
+  "axes": "light/rounded-sans/chromatic-orange",
+  "nav": "top bar + direction tabs",
+  "signature": "leave-by ticket countdown over the stitched route line",
+  "sections": [
+   "ticket",
+   "line",
+   "later"
+  ],
+  "prompt": "commute PWA Hamaxing to Fuxing village",
+  "date": "2026-12-02",
+  "mode": "build"
+ }
+]
